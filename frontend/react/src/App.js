@@ -1,24 +1,37 @@
+import DicomViewPage from "./components/dicomViewPage";
 import './App.css';
+import {createTheme, ThemeProvider} from "@mui/material";
+
+const darkTheme = createTheme({
+    palette: {
+        mode: 'dark', // This flips the entire palette to dark mode
+        primary: {
+            main: '#90caf9', // Light blue for contrast
+        },
+    },
+});
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src='/aidoc-logo-full-color.png' width='192' alt="logo" />
-        <p>
-          ### Placeholder for your components ###
-        </p>
-        <a
-          className="App-link"
-          href="https://www.aidoc.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Always on AI
-        </a>
-      </header>
-    </div>
-  );
+    return (
+        <ThemeProvider theme={darkTheme}>
+            <div className="App">
+                <header className="App-header">
+                    <img src='/aidoc-logo-full-color.png' width='192' alt="logo"/>
+                    <p>
+                        <DicomViewPage/>
+                    </p>
+                    <a
+                        className="App-link"
+                        href="https://www.aidoc.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Always on AI
+                    </a>
+                </header>
+            </div>
+        </ThemeProvider>
+    );
 }
 
 export default App;
