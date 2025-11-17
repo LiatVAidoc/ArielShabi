@@ -1,6 +1,6 @@
 import DicomViewPage from "./components/dicomViewPage/dicomViewPage";
-import './App.css';
 import {createTheme, ThemeProvider} from "@mui/material";
+import './App.css';
 
 const darkTheme = createTheme({
     palette: {

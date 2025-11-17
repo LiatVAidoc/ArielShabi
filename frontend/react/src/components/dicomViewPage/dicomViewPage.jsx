@@ -35,7 +35,6 @@ const DicomViewPage = () => {
                 error ? <div className="dicom-metadata-error">{error}</div> : null
             }
             {loading ? (
-                // <CircularProgress className="dicom-metadata-loader"/>
                 <SystemLoader className="dicom-metadata-loader"/>
             ) : <DicomMetaDataViewer data={dicomMetadata}/>}
         </div>

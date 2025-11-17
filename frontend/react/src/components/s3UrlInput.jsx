@@ -1,10 +1,10 @@
 import {Button, TextField} from "@mui/material";
 import {useMemo} from "react";
-import {validateS3Url} from "../utils/s3Utils";
+import {validateS3UrlDcm} from "../utils/s3Utils";
 import "./s3url-input.css";
 
 const S3UrlInput = ({value: s3Url, onChange: setS3Url, onSend, isloading}) => {
-    const isValidS3Url = useMemo(() => !s3Url || validateS3Url(s3Url), [s3Url]);
+    const isValidS3Url = useMemo(() => !s3Url || validateS3UrlDcm(s3Url), [s3Url]);
 
     const disableButton = isloading || !s3Url || !isValidS3Url;
 
