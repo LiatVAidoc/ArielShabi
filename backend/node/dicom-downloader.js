@@ -20,6 +20,7 @@ try {
     }
   });
 } catch (error) {
+    //TODO: Logger
   console.error('Error loading secrets.json:', error.message);
 }
 
