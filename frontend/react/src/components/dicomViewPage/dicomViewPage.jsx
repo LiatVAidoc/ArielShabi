@@ -1,8 +1,8 @@
 import {useState} from "react";
-import S3UrlInput from "./s3UrlInput";
-import {fetchDicomMetadata} from "../services/dicomFetcher";
+import S3UrlInput from "../s3UrlInput";
+import {fetchDicomMetadata} from "../../services/dicomFetcher";
 import DicomMetaDataViewer from "./dicomMetaDataViewer";
-import SystemLoader from "./SystemLoader";
+import SystemLoader from "../SystemLoader";
 import "./dicom-view-page.css";
 
 const DicomViewPage = () => {

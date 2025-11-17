@@ -1,5 +1,12 @@
-import {downloadDicomFile} from '../dicom-downloader.js';
+import {downloadDicomFile} from '../services/dicomDownloader.js';
 
+/**
+ * Controller to get DICOM metadata from a given file URL.
+ * req body should contain {url: "s3-bucket/path/to/dicom.dcm"}
+ * @param req
+ * @param res
+ * @returns {Promise<void>}
+ */
 const getDicomMetadata = async (req, res) => {
     const dicomFileUrl = req.body?.url;
     if (!dicomFileUrl) {

@@ -3,6 +3,8 @@ import path from 'path';
 import {GetObjectCommand, S3Client} from "@aws-sdk/client-s3";
 import {fileURLToPath} from 'url';
 import dicomParser from "dicom-parser";
+import {extractDicomMetadata} from "./dicomMetadataExtractor.js";
+import logger from "./logger.js";
 
 const {parseDicom} = dicomParser;
 
@@ -13,7 +15,7 @@ let s3Client;
 
 // Setup AWS credentials from secrets.json
 try {
-    const secrets = JSON.parse(fs.readFileSync(path.join(__dirname, 'secrets.json')));
+    const secrets = JSON.parse(fs.readFileSync(path.join(__dirname, '../secrets.json')));
     s3Client = new S3Client({
         region: secrets.REGION || 'us-east-2',
         credentials: {
@@ -24,8 +26,7 @@ try {
     });
 
 } catch (error) {
-    //TODO: Logger
-    console.error('Error loading secrets.json:', error.message);
+    logger.error('Error loading secrets.json:', error.message);
 }
 
 /**
@@ -35,7 +36,7 @@ try {
  */
 async function downloadDicomFile(s3Path) {
     if (!s3Client) {
-        console.error('S3 Client not initialized');
+        logger.error('S3 Client not initialized');
         return null;
     }
 
@@ -43,7 +44,7 @@ async function downloadDicomFile(s3Path) {
         const [bucket, ...keyParts] = s3Path.split('/');
 
         if (!bucket || keyParts.length === 0) {
-            console.error('path must be in the format bucket-name/path/to/file.dcm');
+            logger.error('path must be in the format bucket-name/path/to/file.dcm');
             return null;
         }
         const key = keyParts.join('/');
@@ -62,9 +63,9 @@ async function downloadDicomFile(s3Path) {
 
     } catch (error) {
         if (error.name === 'NoSuchKey') {
-            console.error(`File not found at S3 path: ${s3Path}`);
+            logger.error(`File not found at S3 path: ${s3Path}`);
         } else {
-            console.error(`Error processing DICOM file ${s3Path}:`, error.message);
+            logger.error(`Error processing DICOM file ${s3Path}:`, error.message);
         }
         return null; // Return null to indicate failure
     }
@@ -77,15 +78,8 @@ async function downloadDicomFile(s3Path) {
  */
 function parseDicomFile(buffer) {
     const dataSet = parseDicom(buffer);
-    const metadata = {
-        patientId: dataSet.string('x00100020') || 'Unknown',
-        studyDate: dataSet.string('x00080020') || 'Unknown',
-        modality: dataSet.string('x00080060') || 'Unknown',
-        institutionName: dataSet.string('x00080080') || 'Unknown',
-        studyDescription: dataSet.string('x00081030') || 'Unknown'
-    };
 
-    return metadata;
+    return extractDicomMetadata(dataSet)
 }
 
 export {

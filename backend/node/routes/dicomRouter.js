@@ -1,5 +1,5 @@
 import {Router} from 'express';
-import {getDicomMetadata} from '../controllers/dicom-controller.js';
+import {getDicomMetadata} from '../controllers/dicomController.js';
 
 
 const router = Router();

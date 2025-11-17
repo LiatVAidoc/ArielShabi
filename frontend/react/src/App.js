@@ -1,4 +1,4 @@
-import DicomViewPage from "./components/dicomViewPage";
+import DicomViewPage from "./components/dicomViewPage/dicomViewPage";
 import './App.css';
 import {createTheme, ThemeProvider} from "@mui/material";
 
