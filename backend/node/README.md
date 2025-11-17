@@ -23,7 +23,7 @@ This is a Node.js Express API for retrieving and parsing DICOM files from AWS S3
 
 ## Implementation Requirements
 
-1. Implement the `downloadDicomFile` and `parseDicomFile` functions in `dicom-downloader.js`
+1. Implement the `downloadDicomFile` and `parseDicomFile` functions in `dicomDownloader.js`
 2. Complete the `/api/dicom-metadata` endpoint in `app.js`
 3. Handle errors appropriately
 

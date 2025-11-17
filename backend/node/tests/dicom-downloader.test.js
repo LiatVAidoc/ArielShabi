@@ -15,7 +15,7 @@ jest.mock('dicom-parser', () => ({
   parseDicom: mockParseDicom
 }), { virtual: true });
 
-import { downloadDicomFile, parseDicomFile } from '../dicom-downloader.js';
+import { downloadDicomFile, parseDicomFile } from '../services/dicomDownloader.js';
 
 describe('DICOM Downloader', () => {
   beforeEach(() => {
