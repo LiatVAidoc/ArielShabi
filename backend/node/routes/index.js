@@ -4,6 +4,6 @@ import dicomRouter from './dicom-router.js';
 
 const router = Router();
 
-router.get('/dicom-metadata', dicomRouter);
+router.use('/dicom-metadata', dicomRouter);
 
 export default router;
