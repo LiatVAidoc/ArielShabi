@@ -3,7 +3,6 @@ import {useMemo} from "react";
 import {validateS3Url} from "../utils/s3Utils";
 import "./s3url-input.css";
 
-
 const S3UrlInput = ({value: s3Url, onChange: setS3Url, onSend, isloading}) => {
     const isValidS3Url = useMemo(() => !s3Url || validateS3Url(s3Url), [s3Url]);
 

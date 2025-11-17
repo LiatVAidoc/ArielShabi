@@ -1,0 +1,23 @@
+.dicom-view-page {
+    display: flex;
+    flex-direction: column;
+    margin: 2rem;
+    width: 30vw;
+    gap: 1rem;
+}
+
+@media (max-width: 768px) {
+    .dicom-view-page {
+        width: 90vw;
+    }
+}
+
+.dicom-metadata-error {
+    color: var(--error-color);
+}
+
+.dicom-metadata-loader {
+    margin: auto;
+    display: flex;
+    justify-content: center;
+}

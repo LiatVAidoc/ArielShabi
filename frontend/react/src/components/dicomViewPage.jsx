@@ -1,7 +1,9 @@
 import {useState} from "react";
 import S3UrlInput from "./s3UrlInput";
 import {fetchDicomMetadata} from "../services/dicomFetcher";
-import {CircularProgress} from "@mui/material";
+import DicomMetaDataViewer from "./dicomMetaDataViewer";
+import SystemLoader from "./SystemLoader";
+import "./dicom-view-page.css";
 
 const DicomViewPage = () => {
     const [s3Url, setS3Url] = useState(null);
@@ -11,6 +13,9 @@ const DicomViewPage = () => {
 
     const handleSend = async () => {
         setLoading(true);
+        setError(null);
+        setDicomMetadata(null);
+
         const response = await fetchDicomMetadata(s3Url);
 
         if (!response) {
@@ -23,14 +28,16 @@ const DicomViewPage = () => {
         setLoading(false);
     };
 
-    console.log(dicomMetadata);
-
     return (
-        <div>
+        <div className="dicom-view-page">
             <S3UrlInput value={s3Url} onChange={setS3Url} onSend={handleSend} isloading={loading}/>
+            {
+                error ? <div className="dicom-metadata-error">{error}</div> : null
+            }
             {loading ? (
-                <CircularProgress/>
-            ) : null}
+                // <CircularProgress className="dicom-metadata-loader"/>
+                <SystemLoader className="dicom-metadata-loader"/>
+            ) : <DicomMetaDataViewer data={dicomMetadata}/>}
         </div>
 
     )

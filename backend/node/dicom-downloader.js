@@ -68,8 +68,6 @@ async function downloadDicomFile(s3Path) {
         }
         return null; // Return null to indicate failure
     }
-
-
 }
 
 /**
